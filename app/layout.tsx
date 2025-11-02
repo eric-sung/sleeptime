@@ -6,8 +6,8 @@ import GoogleAdsense from './components/GoogleAdsense'
 
 const inter = Inter({ subsets: ['latin'] })
 
-const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || ''
-const ADSENSE_ID = process.env.NEXT_PUBLIC_ADSENSE_ID || ''
+const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-DW3FGZ7YDP'
+const ADSENSE_ID = process.env.NEXT_PUBLIC_ADSENSE_ID || 'ca-pub-7708899067169732'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://sleeptimecaculator.pro'),
