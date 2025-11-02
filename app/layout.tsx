@@ -47,9 +47,17 @@ export const metadata: Metadata = {
     creator: '@sleeptimecalc',
   },
   viewport: 'width=device-width, initial-scale=1',
-  themeColor: '#1a1a2e',
+  themeColor: '#1e1b4b',
   alternates: {
-    canonical: 'https://sleeptime-calculator.com',
+    canonical: 'https://sleeptimecaculator.pro',
+  },
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+    ],
+    apple: [
+      { url: '/apple-icon.svg', type: 'image/svg+xml' },
+    ],
   },
 }
 
@@ -106,6 +114,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <link rel="manifest" href="/manifest.json" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -1,0 +1,21 @@
+{
+  "name": "Sleep Time Calculator",
+  "short_name": "SleepCalc",
+  "description": "Calculate the perfect sleep and wake times based on your age, body type, and gender",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1e1b4b",
+  "theme_color": "#1e1b4b",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["health", "lifestyle", "productivity"],
+  "lang": "en-US",
+  "dir": "ltr"
+}
