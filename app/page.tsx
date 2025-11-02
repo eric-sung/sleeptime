@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Moon, Sun, Clock, User, Activity, Scale } from 'lucide-react'
+import { Moon, Sun, Clock, User, Activity, Scale, History } from 'lucide-react'
 
 type CalculationMode = 'sleep' | 'wake'
 type AgeGroup = 'infant' | 'child' | 'teen' | 'young-adult' | 'adult' | 'senior'
@@ -12,6 +12,18 @@ interface SleepData {
   ageGroup: AgeGroup
   bodyType: BodyType
   gender: Gender
+}
+
+interface CalculationHistory {
+  id: string
+  mode: CalculationMode
+  inputTime: string
+  resultTime: string
+  sleepHours: number
+  ageGroup: AgeGroup
+  bodyType: BodyType
+  gender: Gender
+  timestamp: number
 }
 
 const ageGroups = [
@@ -45,12 +57,41 @@ export default function Home() {
   const [wakeTime, setWakeTime] = useState('07:00')
   const [sleepTime, setSleepTime] = useState('')
   const [calculatedTime, setCalculatedTime] = useState<string>('')
+  const [history, setHistory] = useState<CalculationHistory[]>([])
 
   useEffect(() => {
     const now = new Date()
     const hours = String(now.getHours()).padStart(2, '0')
     const minutes = String(now.getMinutes()).padStart(2, '0')
     setSleepTime(`${hours}:${minutes}`)
+    
+    // Load saved preferences from localStorage
+    if (typeof window !== 'undefined') {
+      const savedPreferences = localStorage.getItem('sleepPreferences')
+      if (savedPreferences) {
+        try {
+          const prefs = JSON.parse(savedPreferences)
+          setSleepData({
+            ageGroup: prefs.ageGroup || 'young-adult',
+            bodyType: prefs.bodyType || 'medium',
+            gender: prefs.gender || 'male',
+          })
+        } catch (e) {
+          console.error('Failed to load preferences:', e)
+        }
+      }
+      
+      // Load calculation history
+      const savedHistory = localStorage.getItem('calculationHistory')
+      if (savedHistory) {
+        try {
+          const historyData = JSON.parse(savedHistory)
+          setHistory(historyData)
+        } catch (e) {
+          console.error('Failed to load history:', e)
+        }
+      }
+    }
   }, [])
 
   const calculateSleepHours = (): number => {
@@ -63,6 +104,7 @@ export default function Home() {
 
   const calculateTime = () => {
     const sleepHours = calculateSleepHours()
+    let resultTime = ''
     
     if (mode === 'sleep') {
       // Calculate sleep time based on wake time
@@ -74,7 +116,8 @@ export default function Home() {
       const sleepHour = String(sleepDate.getHours()).padStart(2, '0')
       const sleepMinute = String(sleepDate.getMinutes()).padStart(2, '0')
       
-      setCalculatedTime(`${sleepHour}:${sleepMinute}`)
+      resultTime = `${sleepHour}:${sleepMinute}`
+      setCalculatedTime(resultTime)
     } else {
       // Calculate wake time based on sleep time
       const [hours, minutes] = sleepTime.split(':').map(Number)
@@ -85,7 +128,30 @@ export default function Home() {
       const wakeHour = String(wakeDate.getHours()).padStart(2, '0')
       const wakeMinute = String(wakeDate.getMinutes()).padStart(2, '0')
       
-      setCalculatedTime(`${wakeHour}:${wakeMinute}`)
+      resultTime = `${wakeHour}:${wakeMinute}`
+      setCalculatedTime(resultTime)
+    }
+    
+    // Save preferences to localStorage
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('sleepPreferences', JSON.stringify(sleepData))
+      
+      // Save to history
+      const newHistoryItem: CalculationHistory = {
+        id: Date.now().toString(),
+        mode,
+        inputTime: mode === 'sleep' ? wakeTime : sleepTime,
+        resultTime,
+        sleepHours,
+        ageGroup: sleepData.ageGroup,
+        bodyType: sleepData.bodyType,
+        gender: sleepData.gender,
+        timestamp: Date.now(),
+      }
+      
+      const updatedHistory = [newHistoryItem, ...history].slice(0, 5)
+      setHistory(updatedHistory)
+      localStorage.setItem('calculationHistory', JSON.stringify(updatedHistory))
     }
   }
 
@@ -238,6 +304,67 @@ export default function Home() {
             </div>
           )}
         </div>
+
+        {/* Recent Calculations History */}
+        {history.length > 0 && (
+          <div className="mt-8 bg-slate-800/50 backdrop-blur-sm rounded-2xl shadow-2xl p-6 md:p-8 border border-slate-700">
+            <h2 className="text-xl md:text-2xl font-bold text-white mb-4 flex items-center gap-2">
+              <History className="w-6 h-6 text-purple-400" />
+              Recent Calculations
+            </h2>
+            <div className="space-y-4">
+              {history.map((item) => (
+                <div
+                  key={item.id}
+                  className="bg-slate-700/50 rounded-lg p-4 border border-slate-600 hover:border-purple-500/50 transition-colors"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 mb-2">
+                        {item.mode === 'sleep' ? (
+                          <Moon className="w-4 h-4 text-purple-400" />
+                        ) : (
+                          <Sun className="w-4 h-4 text-yellow-400" />
+                        )}
+                        <span className="text-sm font-semibold text-purple-400">
+                          {item.mode === 'sleep' ? 'Sleep Time' : 'Wake Time'}
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2 text-sm">
+                        <div>
+                          <span className="text-gray-400">
+                            {item.mode === 'sleep' ? 'Wake at:' : 'Sleep at:'}
+                          </span>
+                          <span className="text-white font-semibold ml-2">{item.inputTime}</span>
+                        </div>
+                        <div>
+                          <span className="text-gray-400">
+                            {item.mode === 'sleep' ? 'Sleep at:' : 'Wake at:'}
+                          </span>
+                          <span className="text-white font-semibold ml-2">{item.resultTime}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-2 text-xs">
+                      <span className="bg-slate-600 px-2 py-1 rounded text-gray-300">
+                        {ageGroups.find(ag => ag.value === item.ageGroup)?.label.split('(')[0].trim()}
+                      </span>
+                      <span className="bg-slate-600 px-2 py-1 rounded text-gray-300">
+                        {bodyTypes.find(bt => bt.value === item.bodyType)?.label}
+                      </span>
+                      <span className="bg-slate-600 px-2 py-1 rounded text-gray-300">
+                        {genders.find(g => g.value === item.gender)?.label}
+                      </span>
+                      <span className="bg-purple-600/50 px-2 py-1 rounded text-purple-200">
+                        {item.sleepHours.toFixed(1)}h
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Footer */}
         <footer className="text-center mt-8 text-gray-400 text-sm">
