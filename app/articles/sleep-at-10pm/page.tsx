@@ -23,14 +23,14 @@ export default function SleepAt10PM() {
       name: 'Sleep Time Calculator',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://sleeptime-calculator.com/logo.png',
+        url: 'https://sleeptimecaculator.pro/logo.png',
       },
     },
     datePublished: '2025-11-02',
     dateModified: '2025-11-02',
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': 'https://sleeptime-calculator.com/articles/sleep-at-10pm',
+      '@id': 'https://sleeptimecaculator.pro/articles/sleep-at-10pm',
     },
     keywords: 'sleep at 10pm, sleep duration, optimal sleep hours, sleep schedule, bedtime 10pm',
   }
