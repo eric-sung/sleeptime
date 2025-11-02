@@ -1,0 +1,251 @@
+'use client'
+
+import { useState, useEffect } from 'react'
+import { Moon, Sun, Clock, User, Activity, Scale } from 'lucide-react'
+
+type CalculationMode = 'sleep' | 'wake'
+type AgeGroup = 'infant' | 'child' | 'teen' | 'young-adult' | 'adult' | 'senior'
+type BodyType = 'slim' | 'medium' | 'overweight' | 'obese'
+type Gender = 'male' | 'female'
+
+interface SleepData {
+  ageGroup: AgeGroup
+  bodyType: BodyType
+  gender: Gender
+}
+
+const ageGroups = [
+  { value: 'infant' as AgeGroup, label: 'Infant (0-3 years)', hours: 14 },
+  { value: 'child' as AgeGroup, label: 'Child (4-6 years)', hours: 12 },
+  { value: 'teen' as AgeGroup, label: 'Teen (7-18 years)', hours: 9 },
+  { value: 'young-adult' as AgeGroup, label: 'Young Adult (18-30 years)', hours: 8 },
+  { value: 'adult' as AgeGroup, label: 'Adult (30-50 years)', hours: 7.5 },
+  { value: 'senior' as AgeGroup, label: 'Senior (50-80 years)', hours: 7 },
+]
+
+const bodyTypes = [
+  { value: 'slim' as BodyType, label: 'Slim', adjustment: 0 },
+  { value: 'medium' as BodyType, label: 'Medium', adjustment: 0 },
+  { value: 'overweight' as BodyType, label: 'Overweight', adjustment: 0.5 },
+  { value: 'obese' as BodyType, label: 'Obese', adjustment: 1 },
+]
+
+const genders = [
+  { value: 'male' as Gender, label: 'Male', adjustment: 0 },
+  { value: 'female' as Gender, label: 'Female', adjustment: 0.25 },
+]
+
+export default function Home() {
+  const [mode, setMode] = useState<CalculationMode>('sleep')
+  const [sleepData, setSleepData] = useState<SleepData>({
+    ageGroup: 'young-adult',
+    bodyType: 'medium',
+    gender: 'male',
+  })
+  const [wakeTime, setWakeTime] = useState('07:00')
+  const [sleepTime, setSleepTime] = useState('')
+  const [calculatedTime, setCalculatedTime] = useState<string>('')
+
+  useEffect(() => {
+    const now = new Date()
+    const hours = String(now.getHours()).padStart(2, '0')
+    const minutes = String(now.getMinutes()).padStart(2, '0')
+    setSleepTime(`${hours}:${minutes}`)
+  }, [])
+
+  const calculateSleepHours = (): number => {
+    const baseHours = ageGroups.find(ag => ag.value === sleepData.ageGroup)?.hours || 8
+    const bodyAdjustment = bodyTypes.find(bt => bt.value === sleepData.bodyType)?.adjustment || 0
+    const genderAdjustment = genders.find(g => g.value === sleepData.gender)?.adjustment || 0
+    
+    return baseHours + bodyAdjustment + genderAdjustment
+  }
+
+  const calculateTime = () => {
+    const sleepHours = calculateSleepHours()
+    
+    if (mode === 'sleep') {
+      // Calculate sleep time based on wake time
+      const [hours, minutes] = wakeTime.split(':').map(Number)
+      const wakeDate = new Date()
+      wakeDate.setHours(hours, minutes, 0, 0)
+      
+      const sleepDate = new Date(wakeDate.getTime() - sleepHours * 60 * 60 * 1000)
+      const sleepHour = String(sleepDate.getHours()).padStart(2, '0')
+      const sleepMinute = String(sleepDate.getMinutes()).padStart(2, '0')
+      
+      setCalculatedTime(`${sleepHour}:${sleepMinute}`)
+    } else {
+      // Calculate wake time based on sleep time
+      const [hours, minutes] = sleepTime.split(':').map(Number)
+      const sleepDate = new Date()
+      sleepDate.setHours(hours, minutes, 0, 0)
+      
+      const wakeDate = new Date(sleepDate.getTime() + sleepHours * 60 * 60 * 1000)
+      const wakeHour = String(wakeDate.getHours()).padStart(2, '0')
+      const wakeMinute = String(wakeDate.getMinutes()).padStart(2, '0')
+      
+      setCalculatedTime(`${wakeHour}:${wakeMinute}`)
+    }
+  }
+
+  return (
+    <main className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-4 md:p-8">
+      <div className="max-w-4xl mx-auto">
+        {/* Header */}
+        <header className="text-center mb-8 md:mb-12">
+          <div className="flex items-center justify-center mb-4">
+            <div className="bg-purple-600 p-3 rounded-full">
+              <Moon className="w-8 h-8 md:w-10 md:h-10 text-white" />
+            </div>
+          </div>
+          <h1 className="text-3xl md:text-5xl font-bold text-white mb-2">
+            Sleep Time Calculator
+          </h1>
+          <p className="text-gray-300 text-sm md:text-base">
+            Optimize your sleep schedule for better health and energy
+          </p>
+        </header>
+
+        {/* Main Card */}
+        <div className="bg-slate-800/50 backdrop-blur-sm rounded-2xl shadow-2xl p-6 md:p-8 border border-slate-700">
+          {/* Mode Toggle */}
+          <div className="flex flex-col sm:flex-row gap-3 mb-8">
+            <button
+              onClick={() => setMode('sleep')}
+              className={`flex-1 py-3 px-4 rounded-lg font-semibold transition-all flex items-center justify-center gap-2 ${
+                mode === 'sleep'
+                  ? 'bg-purple-600 text-white shadow-lg'
+                  : 'bg-slate-700 text-gray-300 hover:bg-slate-600'
+              }`}
+            >
+              <Moon className="w-5 h-5" />
+              Calculate Sleep Time
+            </button>
+            <button
+              onClick={() => setMode('wake')}
+              className={`flex-1 py-3 px-4 rounded-lg font-semibold transition-all flex items-center justify-center gap-2 ${
+                mode === 'wake'
+                  ? 'bg-purple-600 text-white shadow-lg'
+                  : 'bg-slate-700 text-gray-300 hover:bg-slate-600'
+              }`}
+            >
+              <Sun className="w-5 h-5" />
+              Calculate Wake Time
+            </button>
+          </div>
+
+          {/* Time Input */}
+          <div className="mb-8">
+            <label className="block text-gray-300 mb-2 font-medium flex items-center gap-2">
+              <Clock className="w-5 h-5" />
+              {mode === 'sleep' ? 'Wake Time' : 'Sleep Time'}
+            </label>
+            <input
+              type="time"
+              value={mode === 'sleep' ? wakeTime : sleepTime}
+              onChange={(e) => mode === 'sleep' ? setWakeTime(e.target.value) : setSleepTime(e.target.value)}
+              className="w-full bg-slate-700 text-white px-4 py-3 rounded-lg border border-slate-600 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 text-lg"
+            />
+          </div>
+
+          {/* User Conditions */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            {/* Age Group */}
+            <div>
+              <label className="block text-gray-300 mb-2 font-medium flex items-center gap-2">
+                <User className="w-5 h-5" />
+                Age Group
+              </label>
+              <select
+                value={sleepData.ageGroup}
+                onChange={(e) => setSleepData({ ...sleepData, ageGroup: e.target.value as AgeGroup })}
+                className="w-full bg-slate-700 text-white px-4 py-3 rounded-lg border border-slate-600 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50"
+              >
+                {ageGroups.map((ag) => (
+                  <option key={ag.value} value={ag.value}>
+                    {ag.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Body Type */}
+            <div>
+              <label className="block text-gray-300 mb-2 font-medium flex items-center gap-2">
+                <Scale className="w-5 h-5" />
+                Body Type
+              </label>
+              <select
+                value={sleepData.bodyType}
+                onChange={(e) => setSleepData({ ...sleepData, bodyType: e.target.value as BodyType })}
+                className="w-full bg-slate-700 text-white px-4 py-3 rounded-lg border border-slate-600 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50"
+              >
+                {bodyTypes.map((bt) => (
+                  <option key={bt.value} value={bt.value}>
+                    {bt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Gender */}
+            <div>
+              <label className="block text-gray-300 mb-2 font-medium flex items-center gap-2">
+                <Activity className="w-5 h-5" />
+                Gender
+              </label>
+              <select
+                value={sleepData.gender}
+                onChange={(e) => setSleepData({ ...sleepData, gender: e.target.value as Gender })}
+                className="w-full bg-slate-700 text-white px-4 py-3 rounded-lg border border-slate-600 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50"
+              >
+                {genders.map((g) => (
+                  <option key={g.value} value={g.value}>
+                    {g.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {/* Calculate Button */}
+          <button
+            onClick={calculateTime}
+            className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-4 rounded-lg font-bold text-lg hover:from-purple-700 hover:to-pink-700 transition-all shadow-lg hover:shadow-xl transform hover:scale-[1.02]"
+          >
+            Calculate
+          </button>
+
+          {/* Result */}
+          {calculatedTime && (
+            <div className="mt-8 bg-gradient-to-r from-purple-900/50 to-pink-900/50 border border-purple-500/50 rounded-xl p-6 text-center">
+              <p className="text-gray-300 mb-2">
+                {mode === 'sleep' ? 'You should go to sleep at:' : 'You should wake up at:'}
+              </p>
+              <p className="text-5xl md:text-6xl font-bold text-white mb-4">
+                {calculatedTime}
+              </p>
+              <div className="text-sm text-gray-400 bg-slate-800/50 rounded-lg p-4">
+                <p className="mb-1">
+                  <span className="font-semibold text-purple-400">Recommended sleep duration:</span>{' '}
+                  {calculateSleepHours().toFixed(1)} hours
+                </p>
+                <p className="text-xs mt-2 text-gray-500">
+                  Based on your age group, body type, and gender
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Footer */}
+        <footer className="text-center mt-8 text-gray-400 text-sm">
+          <p>
+            Sleep recommendations are based on general guidelines. Consult a healthcare professional for personalized advice.
+          </p>
+        </footer>
+      </div>
+    </main>
+  )
+}
