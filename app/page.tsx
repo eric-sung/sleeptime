@@ -504,6 +504,72 @@ export default function Home() {
           </div>
         )}
 
+        {/* Sleep Articles Section */}
+        <div className="mt-8 bg-slate-800/50 backdrop-blur-sm rounded-2xl shadow-2xl p-6 md:p-8 border border-slate-700">
+          <h2 className="text-xl md:text-2xl font-bold text-white mb-4">Sleep Knowledge Articles</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <Link 
+              href="/articles/sleep-at-10pm"
+              className="bg-slate-700/50 rounded-lg p-4 border border-slate-600 hover:border-purple-500/50 hover:bg-slate-700 transition-all group"
+            >
+              <h3 className="font-semibold text-purple-400 group-hover:text-purple-300 mb-2">
+                If I Sleep at 10 PM, How Many Hours?
+              </h3>
+              <p className="text-sm text-gray-400">Discover optimal sleep duration when going to bed at 10 PM</p>
+            </Link>
+            
+            <Link 
+              href="/articles/sleep-cycles-explained"
+              className="bg-slate-700/50 rounded-lg p-4 border border-slate-600 hover:border-purple-500/50 hover:bg-slate-700 transition-all group"
+            >
+              <h3 className="font-semibold text-purple-400 group-hover:text-purple-300 mb-2">
+                Understanding Sleep Cycles
+              </h3>
+              <p className="text-sm text-gray-400">Learn about 90-minute cycles and sleep stages</p>
+            </Link>
+            
+            <Link 
+              href="/articles/best-wake-up-time"
+              className="bg-slate-700/50 rounded-lg p-4 border border-slate-600 hover:border-purple-500/50 hover:bg-slate-700 transition-all group"
+            >
+              <h3 className="font-semibold text-purple-400 group-hover:text-purple-300 mb-2">
+                What's the Best Time to Wake Up?
+              </h3>
+              <p className="text-sm text-gray-400">Find your optimal wake time based on science</p>
+            </Link>
+            
+            <Link 
+              href="/articles/how-much-sleep-do-i-need"
+              className="bg-slate-700/50 rounded-lg p-4 border border-slate-600 hover:border-purple-500/50 hover:bg-slate-700 transition-all group"
+            >
+              <h3 className="font-semibold text-purple-400 group-hover:text-purple-300 mb-2">
+                How Much Sleep Do I Need?
+              </h3>
+              <p className="text-sm text-gray-400">Age-based sleep requirements and guidelines</p>
+            </Link>
+            
+            <Link 
+              href="/articles/improve-sleep-quality"
+              className="bg-slate-700/50 rounded-lg p-4 border border-slate-600 hover:border-purple-500/50 hover:bg-slate-700 transition-all group"
+            >
+              <h3 className="font-semibold text-purple-400 group-hover:text-purple-300 mb-2">
+                10 Ways to Improve Sleep Quality
+              </h3>
+              <p className="text-sm text-gray-400">Proven strategies for better rest tonight</p>
+            </Link>
+            
+            <Link 
+              href="/articles/sleep-deprivation-effects"
+              className="bg-slate-700/50 rounded-lg p-4 border border-slate-600 hover:border-purple-500/50 hover:bg-slate-700 transition-all group"
+            >
+              <h3 className="font-semibold text-purple-400 group-hover:text-purple-300 mb-2">
+                Sleep Deprivation Effects
+              </h3>
+              <p className="text-sm text-gray-400">What happens when you don't sleep enough</p>
+            </Link>
+          </div>
+        </div>
+
         {/* Footer */}
         <footer className="text-center mt-8 text-gray-400 text-sm space-y-3">
           <p>
