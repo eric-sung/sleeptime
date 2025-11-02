@@ -1,0 +1,104 @@
+# Sleep Time Calculator - LLM Context
+
+## Overview
+Sleep Time Calculator is a web application that helps users calculate optimal sleep and wake times based on scientific sleep cycle research and personalized factors.
+
+## Main Features
+- Dual calculation modes: Calculate sleep time or wake time
+- Personalized recommendations based on:
+  - Age group (Infant to Senior)
+  - Body type (Slim, Medium, Overweight, Obese)
+  - Gender (Male, Female)
+- Sleep cycle analysis (90-minute cycles)
+- Sleep stages breakdown (Light, Deep, REM sleep)
+- Sleep onset time calculation (~15 minutes)
+- Calculation history with localStorage
+- Responsive design for mobile and desktop
+
+## Technology Stack
+- Framework: Next.js 15.0.3
+- Language: TypeScript
+- Styling: Tailwind CSS
+- Icons: Lucide React
+- Data Storage: Browser localStorage (client-side only)
+
+## Privacy & Data
+- All data stored locally in browser
+- No server-side data collection
+- No tracking or analytics
+- No cookies
+- Complete user privacy
+
+## Sleep Science Basis
+- Sleep cycles: 90 minutes each
+- Sleep stages distribution:
+  - Light Sleep: ~50%
+  - Deep Sleep: ~20%
+  - REM Sleep: ~25%
+  - Awake: ~5%
+- Age-based sleep requirements:
+  - Infants (0-3 years): 14 hours
+  - Children (4-6 years): 12 hours
+  - Teens (7-18 years): 9 hours
+  - Young Adults (18-30 years): 8 hours
+  - Adults (30-50 years): 7.5 hours
+  - Seniors (50-80 years): 7 hours
+
+## Available Articles
+1. If I Sleep at 10 PM, How Many Hours Should I Sleep?
+   - URL: /articles/sleep-at-10pm
+   - Topics: Optimal sleep duration, sleep cycles, benefits of early bedtime
+
+2. Understanding Sleep Cycles: Complete Guide
+   - URL: /articles/sleep-cycles-explained
+   - Topics: 90-minute cycles, sleep stages, waking between cycles
+
+3. What is the Best Time to Wake Up?
+   - URL: /articles/best-wake-up-time
+   - Topics: Chronotypes, circadian rhythm, optimal wake times
+
+4. How Much Sleep Do I Need?
+   - URL: /articles/how-much-sleep-do-i-need
+   - Topics: Age-based requirements, sleep quality vs quantity
+
+5. 10 Proven Ways to Improve Sleep Quality
+   - URL: /articles/improve-sleep-quality
+   - Topics: Sleep hygiene, environment optimization, bedtime routines
+
+6. Sleep Deprivation Effects
+   - URL: /articles/sleep-deprivation-effects
+   - Topics: Health consequences, recovery strategies, warning signs
+
+## Key Pages
+- Home: / (Main calculator)
+- Privacy Policy: /privacy
+- Articles: /articles/*
+
+## SEO Keywords
+sleep calculator, sleep time, wake time, sleep schedule, sleep cycles, sleep optimization, bedtime calculator, sleep duration, circadian rhythm, sleep quality, sleep deprivation, sleep health
+
+## Target Audience
+- Adults seeking better sleep schedules
+- Students optimizing study and sleep balance
+- Shift workers managing irregular schedules
+- Parents establishing children's sleep routines
+- Health-conscious individuals
+- Anyone experiencing sleep difficulties
+
+## Use Cases
+1. Planning optimal bedtime for a specific wake time
+2. Determining best wake time for current sleep schedule
+3. Understanding personal sleep needs
+4. Learning about sleep science and cycles
+5. Tracking sleep calculation history
+6. Improving sleep quality and habits
+
+## Disclaimer
+Sleep recommendations are based on general scientific guidelines. This tool is for informational purposes only and should not replace professional medical advice. Users should consult healthcare professionals for personalized sleep guidance.
+
+## Contact & Support
+For questions about sleep calculations or the tool, users can reference the comprehensive articles provided or consult with healthcare professionals for medical advice.
+
+## Updates
+Last updated: November 2, 2025
+Version: 1.0.0

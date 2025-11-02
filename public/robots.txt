@@ -1,0 +1,19 @@
+# robots.txt for Sleep Time Calculator
+
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://sleeptime-calculator.com/sitemap.xml
+
+# Crawl-delay for polite crawlers
+Crawl-delay: 1
+
+# Block access to API routes if any
+Disallow: /api/
+
+# Allow all articles
+Allow: /articles/
+
+# Allow privacy policy
+Allow: /privacy

@@ -9,18 +9,49 @@ export const metadata: Metadata = {
 }
 
 export default function SleepAt10PM() {
-  return (
-    <main className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-4 md:p-8">
-      <div className="max-w-4xl mx-auto">
-        <Link 
-          href="/"
-          className="inline-flex items-center gap-2 text-purple-400 hover:text-purple-300 mb-6 transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back to Calculator
-        </Link>
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'If I Sleep at 10 PM, How Many Hours Should I Sleep?',
+    description: 'Discover the optimal sleep duration when going to bed at 10 PM. Learn about sleep cycles, wake times, and how to maximize your rest.',
+    author: {
+      '@type': 'Organization',
+      name: 'Sleep Time Calculator',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Sleep Time Calculator',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://sleeptime-calculator.com/logo.png',
+      },
+    },
+    datePublished: '2025-11-02',
+    dateModified: '2025-11-02',
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': 'https://sleeptime-calculator.com/articles/sleep-at-10pm',
+    },
+    keywords: 'sleep at 10pm, sleep duration, optimal sleep hours, sleep schedule, bedtime 10pm',
+  }
 
-        <article className="bg-slate-800/50 backdrop-blur-sm rounded-2xl shadow-2xl p-6 md:p-8 border border-slate-700">
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <main className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-4 md:p-8">
+        <div className="max-w-4xl mx-auto">
+          <Link 
+            href="/"
+            className="inline-flex items-center gap-2 text-purple-400 hover:text-purple-300 mb-6 transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to Calculator
+          </Link>
+
+          <article className="bg-slate-800/50 backdrop-blur-sm rounded-2xl shadow-2xl p-6 md:p-8 border border-slate-700">
           <header className="mb-8">
             <div className="flex items-center gap-3 mb-4">
               <Moon className="w-8 h-8 text-purple-400" />
@@ -151,5 +182,6 @@ export default function SleepAt10PM() {
         </div>
       </div>
     </main>
+    </>
   )
 }
