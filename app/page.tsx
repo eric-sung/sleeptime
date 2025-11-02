@@ -1,7 +1,8 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Moon, Sun, Clock, User, Activity, Scale, History, Brain, Zap } from 'lucide-react'
+import Link from 'next/link'
+import { Moon, Sun, Clock, User, Activity, Scale, History, Brain, Zap, RotateCcw } from 'lucide-react'
 
 type CalculationMode = 'sleep' | 'wake'
 type AgeGroup = 'infant' | 'child' | 'teen' | 'young-adult' | 'adult' | 'senior'
@@ -102,6 +103,28 @@ export default function Home() {
     const genderAdjustment = genders.find(g => g.value === sleepData.gender)?.adjustment || 0
     
     return baseHours + bodyAdjustment + genderAdjustment
+  }
+
+  const restoreFromHistory = (item: CalculationHistory) => {
+    // Restore mode
+    setMode(item.mode)
+    
+    // Restore user conditions
+    setSleepData({
+      ageGroup: item.ageGroup,
+      bodyType: item.bodyType,
+      gender: item.gender,
+    })
+    
+    // Restore time input
+    if (item.mode === 'sleep') {
+      setWakeTime(item.inputTime)
+    } else {
+      setSleepTime(item.inputTime)
+    }
+    
+    // Scroll to top to show the calculator
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   const calculateTime = () => {
@@ -422,12 +445,17 @@ export default function Home() {
               <History className="w-6 h-6 text-purple-400" />
               Recent Calculations
             </h2>
+            <p className="text-sm text-gray-400 mb-4">Click on any calculation to restore its conditions</p>
             <div className="space-y-4">
               {history.map((item) => (
-                <div
+                <button
                   key={item.id}
-                  className="bg-slate-700/50 rounded-lg p-4 border border-slate-600 hover:border-purple-500/50 transition-colors"
+                  onClick={() => restoreFromHistory(item)}
+                  className="w-full bg-slate-700/50 rounded-lg p-4 border border-slate-600 hover:border-purple-500/50 hover:bg-slate-700 transition-all cursor-pointer text-left group relative"
                 >
+                  <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <RotateCcw className="w-4 h-4 text-purple-400" />
+                  </div>
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-2">
@@ -470,17 +498,27 @@ export default function Home() {
                       </span>
                     </div>
                   </div>
-                </div>
+                </button>
               ))}
             </div>
           </div>
         )}
 
         {/* Footer */}
-        <footer className="text-center mt-8 text-gray-400 text-sm">
+        <footer className="text-center mt-8 text-gray-400 text-sm space-y-3">
           <p>
             Sleep recommendations are based on general guidelines. Consult a healthcare professional for personalized advice.
           </p>
+          <div className="flex items-center justify-center gap-4 text-xs">
+            <Link 
+              href="/privacy" 
+              className="text-purple-400 hover:text-purple-300 transition-colors underline"
+            >
+              Privacy Policy
+            </Link>
+            <span className="text-gray-600">|</span>
+            <span className="text-gray-500">© 2025 Sleep Time Calculator</span>
+          </div>
         </footer>
       </div>
     </main>
