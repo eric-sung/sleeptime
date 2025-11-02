@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Moon, Sun, Clock, User, Activity, Scale, History } from 'lucide-react'
+import { Moon, Sun, Clock, User, Activity, Scale, History, Brain, Zap } from 'lucide-react'
 
 type CalculationMode = 'sleep' | 'wake'
 type AgeGroup = 'infant' | 'child' | 'teen' | 'young-adult' | 'adult' | 'senior'
@@ -58,6 +58,8 @@ export default function Home() {
   const [sleepTime, setSleepTime] = useState('')
   const [calculatedTime, setCalculatedTime] = useState<string>('')
   const [history, setHistory] = useState<CalculationHistory[]>([])
+  const [bedTime, setBedTime] = useState<string>('')
+  const [sleepCycles, setSleepCycles] = useState<number>(0)
 
   useEffect(() => {
     const now = new Date()
@@ -104,7 +106,9 @@ export default function Home() {
 
   const calculateTime = () => {
     const sleepHours = calculateSleepHours()
+    const sleepOnsetMinutes = 15 // Average time to fall asleep
     let resultTime = ''
+    let calculatedBedTime = ''
     
     if (mode === 'sleep') {
       // Calculate sleep time based on wake time
@@ -112,25 +116,44 @@ export default function Home() {
       const wakeDate = new Date()
       wakeDate.setHours(hours, minutes, 0, 0)
       
+      // Calculate actual sleep time (when you fall asleep)
       const sleepDate = new Date(wakeDate.getTime() - sleepHours * 60 * 60 * 1000)
       const sleepHour = String(sleepDate.getHours()).padStart(2, '0')
       const sleepMinute = String(sleepDate.getMinutes()).padStart(2, '0')
-      
       resultTime = `${sleepHour}:${sleepMinute}`
+      
+      // Calculate bedtime (accounting for sleep onset)
+      const bedDate = new Date(sleepDate.getTime() - sleepOnsetMinutes * 60 * 1000)
+      const bedHour = String(bedDate.getHours()).padStart(2, '0')
+      const bedMinute = String(bedDate.getMinutes()).padStart(2, '0')
+      calculatedBedTime = `${bedHour}:${bedMinute}`
+      
       setCalculatedTime(resultTime)
+      setBedTime(calculatedBedTime)
     } else {
       // Calculate wake time based on sleep time
       const [hours, minutes] = sleepTime.split(':').map(Number)
-      const sleepDate = new Date()
-      sleepDate.setHours(hours, minutes, 0, 0)
+      const bedDate = new Date()
+      bedDate.setHours(hours, minutes, 0, 0)
       
+      // Calculate actual sleep time (after sleep onset)
+      const sleepDate = new Date(bedDate.getTime() + sleepOnsetMinutes * 60 * 1000)
+      
+      // Calculate wake time
       const wakeDate = new Date(sleepDate.getTime() + sleepHours * 60 * 60 * 1000)
       const wakeHour = String(wakeDate.getHours()).padStart(2, '0')
       const wakeMinute = String(wakeDate.getMinutes()).padStart(2, '0')
-      
       resultTime = `${wakeHour}:${wakeMinute}`
+      
+      calculatedBedTime = sleepTime
       setCalculatedTime(resultTime)
+      setBedTime(calculatedBedTime)
     }
+    
+    // Calculate sleep cycles (each cycle is ~90 minutes)
+    const totalSleepMinutes = sleepHours * 60
+    const cycles = Math.round(totalSleepMinutes / 90)
+    setSleepCycles(cycles)
     
     // Save preferences to localStorage
     if (typeof window !== 'undefined') {
@@ -285,20 +308,107 @@ export default function Home() {
 
           {/* Result */}
           {calculatedTime && (
-            <div className="mt-8 bg-gradient-to-r from-purple-900/50 to-pink-900/50 border border-purple-500/50 rounded-xl p-6 text-center">
-              <p className="text-gray-300 mb-2">
-                {mode === 'sleep' ? 'You should go to sleep at:' : 'You should wake up at:'}
-              </p>
-              <p className="text-5xl md:text-6xl font-bold text-white mb-4">
-                {calculatedTime}
-              </p>
-              <div className="text-sm text-gray-400 bg-slate-800/50 rounded-lg p-4">
-                <p className="mb-1">
-                  <span className="font-semibold text-purple-400">Recommended sleep duration:</span>{' '}
-                  {calculateSleepHours().toFixed(1)} hours
+            <div className="mt-8 space-y-4">
+              {/* Main Result */}
+              <div className="bg-gradient-to-r from-purple-900/50 to-pink-900/50 border border-purple-500/50 rounded-xl p-6 text-center">
+                <p className="text-gray-300 mb-2">
+                  {mode === 'sleep' ? 'You should go to sleep at:' : 'You should wake up at:'}
                 </p>
-                <p className="text-xs mt-2 text-gray-500">
-                  Based on your age group, body type, and gender
+                <p className="text-5xl md:text-6xl font-bold text-white mb-4">
+                  {calculatedTime}
+                </p>
+                
+                {/* Sleep Onset Info */}
+                {mode === 'sleep' && (
+                  <div className="bg-slate-800/50 rounded-lg p-3 mb-4">
+                    <div className="flex items-center justify-center gap-2 text-sm">
+                      <Clock className="w-4 h-4 text-blue-400" />
+                      <span className="text-gray-300">Go to bed at:</span>
+                      <span className="text-blue-400 font-bold text-lg">{bedTime}</span>
+                      <span className="text-gray-500 text-xs">(~15 min to fall asleep)</span>
+                    </div>
+                  </div>
+                )}
+                
+                <div className="text-sm text-gray-400 bg-slate-800/50 rounded-lg p-4">
+                  <p className="mb-1">
+                    <span className="font-semibold text-purple-400">Recommended sleep duration:</span>{' '}
+                    {calculateSleepHours().toFixed(1)} hours
+                  </p>
+                  <p className="text-xs mt-2 text-gray-500">
+                    Based on your age group, body type, and gender
+                  </p>
+                </div>
+              </div>
+              
+              {/* Sleep Cycle Information */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* Sleep Cycles */}
+                <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-5 border border-slate-700">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Brain className="w-5 h-5 text-purple-400" />
+                    <h3 className="text-lg font-semibold text-white">Sleep Cycles</h3>
+                  </div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-4xl font-bold text-purple-400">{sleepCycles}</span>
+                    <span className="text-gray-400">complete cycles</span>
+                  </div>
+                  <p className="text-xs text-gray-500 mt-2">
+                    Each cycle lasts ~90 minutes and includes light, deep, and REM sleep stages
+                  </p>
+                </div>
+                
+                {/* Sleep Onset Time */}
+                <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-5 border border-slate-700">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Zap className="w-5 h-5 text-yellow-400" />
+                    <h3 className="text-lg font-semibold text-white">Sleep Onset</h3>
+                  </div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-4xl font-bold text-yellow-400">~15</span>
+                    <span className="text-gray-400">minutes</span>
+                  </div>
+                  <p className="text-xs text-gray-500 mt-2">
+                    Average time to fall asleep. This varies by individual and conditions
+                  </p>
+                </div>
+              </div>
+              
+              {/* Sleep Stages Breakdown */}
+              <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-5 border border-slate-700">
+                <h3 className="text-lg font-semibold text-white mb-3">Sleep Stages Breakdown</h3>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
+                  <div className="bg-slate-700/50 rounded-lg p-3">
+                    <div className="text-2xl font-bold text-blue-400">
+                      {Math.round(calculateSleepHours() * 0.5 * 10) / 10}h
+                    </div>
+                    <div className="text-xs text-gray-400 mt-1">Light Sleep</div>
+                    <div className="text-xs text-gray-500">~50%</div>
+                  </div>
+                  <div className="bg-slate-700/50 rounded-lg p-3">
+                    <div className="text-2xl font-bold text-purple-400">
+                      {Math.round(calculateSleepHours() * 0.2 * 10) / 10}h
+                    </div>
+                    <div className="text-xs text-gray-400 mt-1">Deep Sleep</div>
+                    <div className="text-xs text-gray-500">~20%</div>
+                  </div>
+                  <div className="bg-slate-700/50 rounded-lg p-3">
+                    <div className="text-2xl font-bold text-pink-400">
+                      {Math.round(calculateSleepHours() * 0.25 * 10) / 10}h
+                    </div>
+                    <div className="text-xs text-gray-400 mt-1">REM Sleep</div>
+                    <div className="text-xs text-gray-500">~25%</div>
+                  </div>
+                  <div className="bg-slate-700/50 rounded-lg p-3">
+                    <div className="text-2xl font-bold text-gray-400">
+                      {Math.round(calculateSleepHours() * 0.05 * 10) / 10}h
+                    </div>
+                    <div className="text-xs text-gray-400 mt-1">Awake</div>
+                    <div className="text-xs text-gray-500">~5%</div>
+                  </div>
+                </div>
+                <p className="text-xs text-gray-500 mt-3 text-center">
+                  Typical distribution of sleep stages throughout the night
                 </p>
               </div>
             </div>
