@@ -44,6 +44,8 @@ A modern, responsive web application built with Next.js 15+ that helps users cal
 
 - Node.js 18+ installed
 - npm or yarn package manager
+- Google Analytics 4 account (optional)
+- Google AdSense account (optional)
 
 ### Installation
 
@@ -52,12 +54,18 @@ A modern, responsive web application built with Next.js 15+ that helps users cal
 npm install
 ```
 
-2. Run the development server:
+2. Set up environment variables (optional):
+```bash
+cp .env.example .env.local
+```
+Then add your Google Analytics and AdSense IDs to `.env.local`
+
+3. Run the development server:
 ```bash
 npm run dev
 ```
 
-3. Open [http://localhost:3000](http://localhost:3000) in your browser
+4. Open [http://localhost:3000](http://localhost:3000) in your browser
 
 ### Build for Production
 
@@ -163,11 +171,31 @@ app/
 - Edge (latest)
 - Mobile browsers (iOS Safari, Chrome Mobile)
 
+## Google Services Integration
+
+### Google Analytics 4
+- Track user behavior and engagement
+- Monitor page views and events
+- Analyze traffic sources
+- See [GOOGLE-SETUP-GUIDE.md](GOOGLE-SETUP-GUIDE.md) for setup instructions
+
+### Google AdSense
+- Monetize your website with display ads
+- Responsive ad units
+- Strategic ad placements (top banner, middle banner)
+- See [GOOGLE-SETUP-GUIDE.md](GOOGLE-SETUP-GUIDE.md) for setup instructions
+
+**Setup**: Add your IDs to `.env.local`:
+```bash
+NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
+NEXT_PUBLIC_ADSENSE_ID=ca-pub-XXXXXXXXXXXXXXXX
+```
+
 ## Privacy & Data
 
-- **No Server-Side Storage**: All data stored in browser localStorage
-- **No Tracking**: No analytics or tracking scripts
-- **No Cookies**: No cookies used for tracking
+- **Local Storage**: User preferences stored in browser localStorage
+- **Google Analytics**: Optional tracking (requires user consent in production)
+- **Google AdSense**: Display advertising (requires user consent in production)
 - **GDPR Compliant**: Full user data control
 - **Privacy-First**: Complete transparency in data handling
 

@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { Moon, Sun, Clock, User, Activity, Scale, History, Brain, Zap, RotateCcw } from 'lucide-react'
+import AdBanner from './components/AdBanner'
 
 type CalculationMode = 'sleep' | 'wake'
 type AgeGroup = 'infant' | 'child' | 'teen' | 'young-adult' | 'adult' | 'senior'
@@ -204,6 +205,13 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-4 md:p-8">
       <div className="max-w-4xl mx-auto">
+        {/* Top Banner Ad */}
+        <AdBanner 
+          dataAdSlot="1234567890"
+          dataAdFormat="horizontal"
+          className="mb-8"
+        />
+
         {/* Header */}
         <header className="text-center mb-8 md:mb-12">
           <div className="flex items-center justify-center mb-4">
@@ -503,6 +511,13 @@ export default function Home() {
             </div>
           </div>
         )}
+
+        {/* Middle Banner Ad */}
+        <AdBanner 
+          dataAdSlot="0987654321"
+          dataAdFormat="rectangle"
+          className="my-8"
+        />
 
         {/* Sleep Articles Section */}
         <div className="mt-8 bg-slate-800/50 backdrop-blur-sm rounded-2xl shadow-2xl p-6 md:p-8 border border-slate-700">
